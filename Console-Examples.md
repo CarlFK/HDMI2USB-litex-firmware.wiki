@@ -10,7 +10,18 @@ EDID primary mode:   1280x720@50.00Hz
 EDID secondary mode: 1280x720@60.00Hz
 encoder: 1280x720 @ 0fps from input1 (q: 85)
 ddr: 
+
+"input0:  %dx%d", hdmi_in[01]_resdetection [hres vres]
+" (@" REFRESH_RATE_PRINTF " MHz)",
+		REFRESH_RATE_PRINTF_ARGS(hdmi_in0_freq_value_read() / 10000))
+
+"/ 10000" needs to live somewhere.   It is buried in the display code above, so I guess embedded in the display layer is where it lives here too.
+
+
+
+
 ```
+https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/ci.c#L465
 
 ```
 >debug input1 on
@@ -32,7 +43,7 @@ dvisampler1: ph:   5   -4    6 // charsync:111 [6 6 6] // WER:  0   0   0 // cha
 dvisampler1: ph:   4   -3    5 // charsync:111 [6 6 6] // WER:  0   0   0 // chansync:1 // res:1280x720
 dvisampler1: ph:   3   -2    4 // charsync:111 [6 6 6] // WER:  0   0   0 // chansync:1 // res:1280x720
 
-	wprintf("dvisampler0: ph:%4d %4d %4d // charsync:%d%d%d [%d %d %d] // WER:%3d %3d %3d // chansync:%d // res:%dx%d\n",
+wprintf("dvisampler0: ph:%4d %4d %4d // charsync:%d%d%d [%d %d %d] // WER:%3d %3d %3d // chansync:%d // res:%dx%d\n",
 
 hdmi_in0
 ph: d[012]
