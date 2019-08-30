@@ -1,0 +1,87 @@
+Status's and debug stuffs:
+
+```
+>status 
+input0:  0x0 (@3.69 MHz) (disabled)
+input1:  0x0 (@0.00 MHz) (capturing)
+output0: 1280x720@50.00Hz from input1 (underflows: 0)
+output1: 1280x720@50.00Hz from input1 (underflows: 0)
+EDID primary mode:   1280x720@50.00Hz
+EDID secondary mode: 1280x720@60.00Hz
+encoder: 1280x720 @ 0fps from input1 (q: 85)
+ddr: 
+```
+
+```
+>debug input1 on
+HDMI Input 1 debug on
+>dvisampler1: PLL locked
+dvisampler1: delays calibrated
+dvisampler1: phase init OK
+dvisampler1: ph:  13    6   14 // charsync:111 [6 7 6] // WER:2186710 2727643 2275119 // chansync:0 // res:0x0
+dvisampler1: ph:  12    5   13 // charsync:111 [6 7 6] // WER:2186710 2727643 2275119 // chansync:0 // res:0x0
+dvisampler1: ph:  13    4   14 // charsync:111 [6 6 6] // WER:6107331   3 249925 // chansync:0 // res:0x0
+dvisampler1: ph:  12    3   13 // charsync:111 [6 6 6] // WER:5967753   0 676289 // chansync:0 // res:0x0
+dvisampler1: ph:  11    2   12 // charsync:111 [6 6 6] // WER:6218852   0 267978 // chansync:0 // res:0x0
+dvisampler1: ph:  10    1   11 // charsync:111 [6 6 6] // WER:4507069   0 3624 // chansync:1 // res:0x0
+dvisampler1: ph:   9    0   10 // charsync:111 [6 6 6] // WER:3048535   0 146 // chansync:0 // res:0x0
+dvisampler1: ph:   8   -1    9 // charsync:111 [6 6 6] // WER:123146   0  11 // chansync:1 // res:1280x0
+dvisampler1: ph:   7   -2    8 // charsync:111 [6 6 6] // WER:847   0   1 // chansync:1 // res:1280x0
+dvisampler1: ph:   6   -3    7 // charsync:111 [6 6 6] // WER: 26   0   0 // chansync:1 // res:1280x720
+dvisampler1: ph:   5   -4    6 // charsync:111 [6 6 6] // WER:  0   0   0 // chansync:1 // res:1280x720
+dvisampler1: ph:   4   -3    5 // charsync:111 [6 6 6] // WER:  0   0   0 // chansync:1 // res:1280x720
+dvisampler1: ph:   3   -2    4 // charsync:111 [6 6 6] // WER:  0   0   0 // chansync:1 // res:1280x720
+
+	wprintf("dvisampler0: ph:%4d %4d %4d // charsync:%d%d%d [%d %d %d] // WER:%3d %3d %3d // chansync:%d // res:%dx%d\n",
+
+hdmi_in0
+ph: d[012]
+		
+charsync:  data[012]_charsync_char_synced  [ data[012]_charsync_ctl_pos ]
+
+WER: data[012]_wer_value
+chansync: chansync_channels_synced
+res: resdetection hres x vres
+``` 
+https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_in0.c#L181
+
+```
+>debug edid output1
+00 FF FF FF FF FF FF 00 3D 17 54 56 00 00 00 00 
+00 19 01 03 80 14 0B 50 06 00 00 00 00 00 00 00 
+00 00 00 00 00 00 01 01 01 01 01 01 01 01 01 01 
+01 01 01 01 01 01 01 1D 00 BC 52 D0 1E 20 B8 28 
+05 40 C8 70 00 00 00 1E 01 1D 00 72 51 D0 1E 20 
+DC 28 14 00 C8 70 00 00 00 1E 00 00 00 FC 00 48 
+44 4D 49 32 55 53 42 2D 32 0A 20 20 00 00 00 FD 
+00 32 3C 1F 44 08 00 0A 20 20 20 20 20 20 00 51 
+```
+```
+>version 
+
+hardware version info
+===============================================
+           DNA: 01332dbbfc5b5aa0
+           MAC: d8:80:39:68:0b:42
+
+gateware version info
+===============================================
+      platform: opsis
+        target: hdmi2usb
+      revision: 5940dcb7bbae596e70e632b46c382af724cbaf1e
+
+firmware version info
+===============================================
+      platform: opsis
+        target: hdmi2usb
+    git commit: 5940dcb7bbae596e70e632b46c382af724cbaf1e
+    git branch: master
+  git describe: v0.0.4-487-g5940dcb
+    git status:
+    --
+    --
+
+         built: Jun  2 2019 23:16:27
+        uptime: 01:03:29
+-----------------------------------------------
+```
