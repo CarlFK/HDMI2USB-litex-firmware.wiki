@@ -12,12 +12,37 @@ encoder: 1280x720 @ 0fps from input1 (q: 85)
 ddr: 
 
 "input0:  %dx%d", hdmi_in[01]_resdetection [hres vres]
-" (@" REFRESH_RATE_PRINTF " MHz)",
-		REFRESH_RATE_PRINTF_ARGS(hdmi_in0_freq_value_read() / 10000))
+" (@" REFRESH_RATE_PRINTF " MHz)", 		REFRESH_RATE_PRINTF_ARGS(hdmi_in0_freq_value_read() / 10000))
 
-"/ 10000" needs to live somewhere.   It is buried in the display code above, so I guess embedded in the display layer is where it lives here too.
+"/10000" needs to live somewhere.   It is buried in the display code above, so I guess embedded in the display layer is where it lives here too.
 
+if(hdmi_in0_status()) { wprintf(" (capturing)"); 
+I need to track down where that comes from.
+ 
+wprintf("output0: ");
+	if(hdmi_out0_core_initiator_enable_read()) {
+		hdmi_out0_core_underflow_enable_write(1);
 
+hdmi_out0_core_initiator_enable
+
+"%dx%d@" REFRESH_RATE_PRINTF "Hz from %s (underflows: %d)",
+			processor_h_active,
+
+processor_h_active comes from m = &video_modes[mode];  which is kinda a constant.  seems odd.
+
+"from input1"
+processor_get_source_name(processor_hdmi_out1_source),   Hmmm.. more display layer logic?
+
+encoder: 1280x720 @ 0fps from input1 (q: 85)
+
+if(encoder_enabled)  (more homework)
+"%dx%d @ %dfps from %s (q: %d)",
+			processor_h_active,
+			processor_v_active,
+			encoder_fps,
+			processor_get_source_name(processor_encoder_source),
+			encoder_quality);
+yuck.
 
 
 ```
