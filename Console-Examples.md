@@ -17,7 +17,17 @@ ddr:
 "/10000" needs to live somewhere.   It is buried in the display code above, so I guess embedded in the display layer is where it lives here too.
 
 if(hdmi_in0_status()) { wprintf(" (capturing)"); 
-I need to track down where that comes from.
+
+bool hdmi_in0_status(void)
+https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_in0.c#L140
+
+static inline unsigned int irq_getmask(void)
+#if defined (__lm32__)
+	__asm__ __volatile__("rcsr %0, IM" : "=r" (mask));
+https://github.com/enjoy-digital/litex/blob/e637aa657b7c1163c7c21c4b972f4aa947406272/litex/soc/software/include/base/irq.h#L89
+
+
+
  
 wprintf("output0: ");
 	if(hdmi_out0_core_initiator_enable_read()) {
