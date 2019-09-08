@@ -141,3 +141,33 @@ firmware version info
         uptime: 01:03:29
 -----------------------------------------------
 ```
+
+# Commands:
+
+```
+Normal: 
+x c 1 0
+x c 1 1
+x c 1 e
+```
+```
+Test Pattern: 
+x c p 0
+x c p 1
+x c p e
+```
+```
+Resets:  (5 little buttons)
+ * input0 on
+ * input1 on
+ * output0 on
+ * output1 on
+ * video mode X (current state) (might be the same as something else that doesn't need to know the current state)
+
+Video Modes: (11 little buttons) 
+ * video mode 0
+ * video mode 1
+ * ...
+
+
+
