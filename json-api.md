@@ -27,33 +27,18 @@ json keys are defined by:
  1. csr.csv - string is split('_') into nested keys and 0,1,2 become lists.
  2. cut/paste/tweak function names:  hdmi_in0_status() becomes {"hdmi": {"in": [ { "status":  
 
-A bit of example of what parsing csr.csv looks like:
-
+A bit of example of what parsing csr.csv  hdmi_in0_resdetection_hres looks like:
 ```
 litex-renode$ python3 generate-renode-scripts.py ~/temp/csr.csv  --json-file x.json
+
+{
   "hdmi": {
     "in": [
       {
-        "chansync": {
-          "channels": {
-            "synced": {
-              "size": "1",
-              "name": "hdmi_in0_chansync_channels_synced",
-              "address": "0xe000b0a8",
-              "r": "ro"
-            }
-          }
-        },
-        "dma": {
-          "ev": {
-            "enable": {
-              "size": "1",
-              "name": "hdmi_in0_dma_ev_enable",
-              "address": "0xe000b100",
-              "r": "rw"
-            },
-            "status": {
-              "size": "1",
-              "name": "hdmi_in0_dma_ev_status",
-              "address": "0xe000b0f8",
+        "resdetection": {
+          "vres": 1280,
+          "hres": 720
 ```
+
+
+
