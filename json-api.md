@@ -17,10 +17,10 @@ Not sure about expensive things, like reading the EDID over i2c. (I'm not sure i
  1. state is stored in a register listed in csr.csv like `hdmi_in0_resdetection_hres`
  1. state is calculated by a server side function:
 
-''' 
+```
 bool hdmi_in0_status(void)
 https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_in0.c#L140
-'''
+```
 
 json keys are defined by:
 
