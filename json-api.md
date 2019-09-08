@@ -28,6 +28,7 @@ json keys are defined by:
 
 A bit of example of what parsing csr.csv looks like:
 
+```
 litex-renode$ python3 generate-renode-scripts.py ~/temp/csr.csv  --json-file x.json
   "hdmi": {
     "in": [
@@ -54,3 +55,4 @@ litex-renode$ python3 generate-renode-scripts.py ~/temp/csr.csv  --json-file x.j
               "size": "1",
               "name": "hdmi_in0_dma_ev_status",
               "address": "0xe000b0f8",
+```
