@@ -101,7 +101,17 @@ https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_i
 DC 28 14 00 C8 70 00 00 00 1E 00 00 00 FC 00 48 
 44 4D 49 32 55 53 42 2D 32 0A 20 20 00 00 00 FD 
 00 32 3C 1F 44 08 00 0A 20 20 20 20 20 20 00 51 
+
+    for (eeprom_addr = 0 ; eeprom_addr < 128 ; eeprom_addr++) {
+        b = i2c_read(&hdmi_out0_i2c, eeprom_addr == 127 && extension_number == 0 ? 0 : 1);
+        wprintf("%02X ", b);
+
+https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_out0.c#L38-L39
+
 ```
+
+
+
 ```
 >version 
 
