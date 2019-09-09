@@ -58,18 +58,18 @@ EDID, DNA, MAC, etc: bytes will be sent encoded per http://json.org/  -    chr(6
 
 
 cut/paste/tweaks:
-
- * CSR_INFO_DNA_ID addr/size
- * opsis_eeprom_mac
- * CSR_INFO_PLATFORM_TARGET
-
- * encoder_enabled
- * processor_h_active
- * processor_v_active
- * encoder_fps
- * processor_get_source_name(processor_encoder_source)
- * encoder_quality);
 ```
+CSR_INFO_DNA_ID addr/size
+opsis_eeprom_mac
+CSR_INFO_PLATFORM_TARGET
+
+encoder_enabled
+processor_h_active
+processor_v_active
+encoder_fps
+processor_get_source_name(processor_encoder_source)
+encoder_quality);
+
 extern const char* board;
 extern const char* target;
 
