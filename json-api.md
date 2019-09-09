@@ -70,6 +70,7 @@ encoder_fps
 processor_get_source_name(processor_encoder_source)
 encoder_quality);
 
+"version": {"board": 
 extern const char* board;
 extern const char* target;
 
