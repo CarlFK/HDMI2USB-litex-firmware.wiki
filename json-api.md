@@ -54,3 +54,5 @@ csr_register,hdmi_in1_edid_hpd_notif,0xe000d000,1,ro
 csr_register,hdmi_in1_edid_hpd_en,0xe000d004,1,rw
 ```
 
+EDID: bytes will be sent encoded per http://json.org/  -    chr(65): "A", chr(66): "B", chr(10): "\n", chr(11): "\u000b"   The client will encode as hex.
+
