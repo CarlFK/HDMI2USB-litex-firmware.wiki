@@ -30,7 +30,6 @@ json keys are defined by:
 A bit of example of what parsing csr.csv  hdmi_in0_resdetection_hres looks like:
 ```
 litex-renode$ python3 generate-renode-scripts.py ~/temp/csr.csv  --json-file x.json
-
 {
   "hdmi": {
     "in": [
@@ -39,6 +38,19 @@ litex-renode$ python3 generate-renode-scripts.py ~/temp/csr.csv  --json-file x.j
           "vres": 1280,
           "hres": 720
 ```
+if path[-1] in ['reset', 'issue', 'en']: return - ignored because some (not all) collides with the value of the key above it.  If this is a problem, it will get worked out when we bump into it.
+```
+csr_register,ctrl_reset,0xe0000000,1,rw
+csr_register,ctrl_scratch,0xe0000004,4,rw
+csr_register,ctrl_bus_errors,0xe0000014,4,ro
 
+csr_register,hdmi_in0_data0_cap_phase,0xe000b838,1,ro
+csr_register,hdmi_in0_data0_cap_phase_reset,0xe000b83c,1,rw
 
+csr_register,sdram_dfii_pi0_command,0xe0004004,1,rw
+csr_register,sdram_dfii_pi0_command_issue,0xe0004008,1,rw
+
+csr_register,hdmi_in1_edid_hpd_notif,0xe000d000,1,ro
+csr_register,hdmi_in1_edid_hpd_en,0xe000d004,1,rw
+```
 
