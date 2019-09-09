@@ -63,6 +63,21 @@ cut/paste/tweaks:
  * opsis_eeprom_mac
  * CSR_INFO_PLATFORM_TARGET
 
+ * encoder_enabled
+ * processor_h_active
+ * processor_v_active
+ * encoder_fps
+ * processor_get_source_name(processor_encoder_source)
+ * encoder_quality);
+```
+extern const char* board;
+extern const char* target;
+
+extern const char* git_commit;
+extern const char* git_branch;
+extern const char* git_describe;
+extern const char* git_status;
+```
 
 
 
