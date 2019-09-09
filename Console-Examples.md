@@ -25,9 +25,6 @@ static inline unsigned int irq_getmask(void)
 #if defined (__lm32__)
 	__asm__ __volatile__("rcsr %0, IM" : "=r" (mask));
 https://github.com/enjoy-digital/litex/blob/e637aa657b7c1163c7c21c4b972f4aa947406272/litex/soc/software/include/base/irq.h#L89
-
-
-
  
 wprintf("output0: ");
 	if(hdmi_out0_core_initiator_enable_read()) {
@@ -45,16 +42,13 @@ processor_get_source_name(processor_hdmi_out1_source),   Hmmm.. more display lay
 
 encoder: 1280x720 @ 0fps from input1 (q: 85)
 
-if(encoder_enabled)  (more homework)
+if(encoder_enabled)  
 "%dx%d @ %dfps from %s (q: %d)",
 			processor_h_active,
 			processor_v_active,
 			encoder_fps,
 			processor_get_source_name(processor_encoder_source),
 			encoder_quality);
-yuck.
-
-
 ```
 https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/ci.c#L465
 
@@ -110,8 +104,6 @@ https://github.com/timvideos/HDMI2USB-litex-firmware/blob/master/firmware/hdmi_o
 
 ```
 
-
-
 ```
 >version 
 
@@ -146,28 +138,25 @@ firmware version info
 
 ```
 Normal: 
-x c 1 0
-x c 1 1
-x c 1 e
+video_matrix connect input1 output0
+video_matrix connect input1 output1
+video_matrix connect input1 encoder
 ```
 ```
-Test Pattern: 
-x c p 0
-x c p 1
-x c p e
+Test Pattern everywhere: 
+video_matrix connect pattern output0
+video_matrix connect pattern output1
+video_matrix connect pattern encoder
 ```
 ```
-Resets:  (5 little buttons)
- * input0 on
- * input1 on
- * output0 on
- * output1 on
- * video mode X (current state) (might be the same as something else that doesn't need to know the current state)
+Resets:  (8 little buttons)
+ * input0 on/off
+ * input1 
+ * output0 
+ * output1 
 
-Video Modes: (11 little buttons) 
- * video mode 0
- * video mode 1
- * ...
+ * video mode X (current state) (might be the same as something else that doesn't need to know the current state) (or maybe 11 radio buttons with mode descriptions.
+
 
 
 
